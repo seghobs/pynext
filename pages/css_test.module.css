@@ -1,0 +1,29 @@
+.card {
+    background: linear-gradient(135deg, #1e1b4b, #311042);
+    border: 1px solid #c084fc;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: #f3e8ff;
+    transition: transform 0.3s;
+    max-width: 400px;
+    margin: 40px auto;
+    font-family: system-ui, sans-serif;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.title {
+    color: #c084fc;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.text {
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.5;
+}

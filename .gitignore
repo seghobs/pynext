@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.local
+dist/
+.idea/
+.vscode/
+.git/
+.system_generated/
