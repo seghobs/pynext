@@ -101,8 +101,7 @@ def Page(slug, title, category, date, read_time, content):
                 
                 # Comments List using Alpine.js loop
                 div(
-                    div(
-                        # Template iteration using standard x-for
+                    Element("template",
                         div(
                             span(x_text="c.name", style="color: #c084fc; font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: 4px;"),
                             p(x_text="c.text", style="color: #94a3b8; font-size: 0.95rem; margin: 0; line-height: 1.5;"),
@@ -128,12 +127,12 @@ def Page(slug, title, category, date, read_time, content):
                             style="width: 100%; height: 100px; padding: 12px 14px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #f8fafc; font-size: 0.9rem; outline: none; resize: none; margin-bottom: 15px; display: block;"            ,
                             x_model="commentState.textInput"
                         ),
-                        # Onclick event modifies Alpine.js commentState data object reactively
+                        # Click event modifies Alpine.js commentState data object reactively inside Alpine scope
                         button(
                             "Submit Comment",
                             type="button",
-                            onclick="if (commentState.nameInput && commentState.textInput) { commentState.list.push({name: commentState.nameInput, text: commentState.textInput}); commentState.nameInput = ''; commentState.textInput = ''; }",
-                            style="background: #a855f7; border: none; color: #ffffff; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;"
+                            style="background: #a855f7; border: none; color: #ffffff; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;",
+                            **{"@click": "if (commentState.nameInput && commentState.textInput) { commentState.list.push({name: commentState.nameInput, text: commentState.textInput}); commentState.nameInput = ''; commentState.textInput = ''; }"}
                         )
                     )
                 ),

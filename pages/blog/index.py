@@ -82,8 +82,7 @@ def Page(posts):
                     **search_query.model
                 ),
                 style="position: relative; max-width: 600px; margin: 0 auto 50px auto; width: 100%;"
-            ),
-            **search_data
+            )
         ),
         
         # Post Cards Grid
@@ -101,5 +100,6 @@ def Page(posts):
             style="text-align: center; margin-top: 60px;"
         ),
         
-        style="padding: 20px 40px; min-height: 100vh; background: #070a13; font-family: system-ui, sans-serif;"
+        style="padding: 20px 40px; min-height: 100vh; background: #070a13; font-family: system-ui, sans-serif;",
+        **search_data
     )
