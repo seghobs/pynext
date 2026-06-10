@@ -1,4 +1,10 @@
+import time
 from pynext import div, h1, p
+
+def getServerSideProps(context):
+    # Simulate a slow database query or remote API call
+    time.sleep(1.5)
+    return {"props": {}}
 
 def Page():
     """Page component for /app_test/nested route."""

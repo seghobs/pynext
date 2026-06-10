@@ -120,6 +120,10 @@ def resolve_routes(pages_dir: str) -> List[Route]:
                 full_path = os.path.join(root, file)
                 rel_path = os.path.relpath(root, app_dir).replace("\\", "/")
                 
+                # Parallel routing slots (folders starting with @) should not be registered as page routes
+                if any(seg.startswith("@") for seg in rel_path.split("/")):
+                    continue
+                
                 if rel_path == ".":
                     segments = []
                 else:

@@ -4,6 +4,8 @@ import re
 import threading
 import inspect
 import hashlib
+import json
+
 
 
 # Thread-local storage to collect Head elements during render
@@ -299,6 +301,37 @@ class CSSModules:
 
     def __getitem__(self, name: str) -> str:
         return self.mapping.get(name, name)
+
+
+class StateVar:
+    """Represents a client-side reactive variable mapping to Alpine.js expressions."""
+    def __init__(self, name: str):
+        self.name = name
+
+    def __str__(self) -> str:
+        return self.name
+
+    @property
+    def bind(self) -> dict:
+        return {"x-text": self.name}
+
+    @property
+    def model(self) -> dict:
+        return {"x-model": self.name}
+
+    def set(self, expr: str) -> str:
+        return f"{self.name} = {expr}"
+
+
+def useState(name: str, initial_value) -> tuple:
+    """
+    Next.js-like React useState hook for PyNext client-side reactivity.
+    Returns a StateVar helper and an x-data dictionary to unpack on the parent element.
+    """
+    var = StateVar(name)
+    val_str = json.dumps(initial_value)
+    return var, {"x-data": f"{{ {name}: {val_str} }}"}
+
 
 
 
