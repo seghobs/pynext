@@ -251,3 +251,78 @@ In development mode (`python -m pynext dev`), the framework supports robust, rea
 2. An interactive warning badge `⚠️` appears in the **bottom-left corner** of your active browser tab.
 3. Clicking this badge expands a full-screen **Next.js-style overlay** displaying the filename, compile error description, and full Python trace stack trace.
 4. Once you correct the error on your disk and save, the badge and overlay disappear immediately, and your browser reloads automatically to show the clean page layout!
+
+---
+
+## 🌟 Advanced Features (Next.js Feature Parity)
+
+PyNext now fully integrates the following advanced Next.js equivalent capabilities:
+
+### 1. Client-Side Reactivity (`useState` & Alpine.js)
+Define reactive states in pure Python!
+```python
+from pynext import div, span, button, useState
+
+def Counter():
+    # Returns reactive StateVar and packing attribute dict
+    count, count_data = useState("count", 0)
+    
+    return div(
+        button("Increment", onclick=count.set("count + 1")),
+        div("Count: ", span(**count.bind)),
+        **count_data
+    )
+```
+
+### 2. React Server Components (RSC) & `"use client"`
+Add `"use client"` at the top of your python page file to declare client components. The framework hydrates it in the browser console automatically.
+
+### 3. Image Optimization (`Image` Component)
+Compress and scale images dynamically using Pillow:
+```python
+from pynext import Image
+
+def Page():
+    return Image(src="/logo.png", width=300, height=200, alt="Logo")
+```
+It compiles to localized optimized WebP images inside `public/optimized/`.
+
+### 4. Incremental Static Regeneration (ISR)
+Specify page data age rules to trigger stale-while-revalidate background rendering:
+```python
+def get_static_props(context):
+    return {
+        "props": {"data": "..." },
+        "revalidate": 60 # Re-compile in the background after 60 seconds
+    }
+```
+
+### 5. Parallel Routes (`@folder`)
+Map slot folders to layout inputs. For example, `app/@analytics/page.py` resolves to layout parameters automatically:
+```python
+def Layout(children, analytics=None):
+    return div(
+        div(children),
+        div(analytics) # Render parallel analytics slot component
+    )
+```
+
+### 6. Local Font Optimization (`GoogleFont`)
+Download and local-cache Google CSS & WOFF2 font files locally to minimize CLS:
+```python
+from pynext import GoogleFont, Head
+
+def Page():
+    return div(
+        Head(
+            GoogleFont("Outfit", weights=[400, 700])
+        )
+    )
+```
+
+### 7. Intersection Link Prefetching
+PyNext link tags (`Link(...)` / `a(data_pynext_link="true")`) leverage `IntersectionObserver` to prefetch dynamic page JSON payloads before navigation, providing instant transitions.
+
+### 8. HTML Streaming & Suspense (`loading.py`)
+Add `loading.py` under the route's subdirectory to stream initial layout frames (`Transfer-Encoding: chunked`) to the browser, fetching page data concurrently and swapping templates instantly once rendering completes.
+
